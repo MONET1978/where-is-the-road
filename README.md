@@ -52,6 +52,23 @@ python -m datasets.visualize_labels --split val --n 16 --seed 0
 数据集：train 8000 / val 2000 / test 2000 帧（1280×720，10 类），YOLO 标签 221,453 个框。
 `data/processed/yolo/data.yaml` 为 Ultralytics 数据集入口。
 
+## 训练与评测（Stage 2–3）
+
+```bash
+# 训练（配置见 configs/baseline.yaml；每次运行登记到 experiments/registry.jsonl）
+python scripts/train.py --config configs/baseline.yaml
+
+# 推理：保存 COCO 格式预测框 outputs/preds/<run>_<split>.json
+python scripts/predict.py --weights experiments/baseline/weights/best.pt --split val --run baseline
+
+# 分组评测：整体 + timeofday/weather/scene 分组 mAP 与图像级 bootstrap 95% 置信区间
+python scripts/evaluate.py --run baseline --split val --boot 200 --workers 12
+```
+
+输出：`reports/<run>_<split>_eval.json`（全部指标）与 `.md`（可读表格）。
+指标口径：COCO（IoU 0.5:0.95、101 点插值、maxDets=300），与 Ultralytics val 同源标注、同一预测参数
+（conf 0.001 / NMS IoU 0.7 / max_det 300）；`evaluate.py` 依赖 `pycocotools`。
+
 ## 目录结构
 
 ```text

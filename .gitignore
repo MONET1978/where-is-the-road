@@ -8,6 +8,10 @@ models/*.pt
 # 运行产物（本地保留，不入库）
 experiments/
 reports/stage0_env_report.json
+# smoke 试跑产物
+reports/smoke*
+# COCO 格式预测框（单文件约 80MB，可用 scripts/predict.py 重建）
+outputs/preds/
 
 # Python
 __pycache__/

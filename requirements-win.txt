@@ -14,3 +14,4 @@ pandas
 pyyaml
 ijson
 psutil
+pycocotools==2.0.11    # scripts/evaluate.py 分组评测与 bootstrap 用（Win cp312 有 wheel）
