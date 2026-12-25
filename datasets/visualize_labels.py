@@ -35,7 +35,7 @@ def draw_gt(img_path, label_path, out_size=(640, 360)):
     if img is None:
         raise FileNotFoundError(img_path)
     h, w = img.shape[:2]
-    for line in label_path.read_text().splitlines():
+    for line in label_path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         c, cx, cy, bw, bh = line.split()

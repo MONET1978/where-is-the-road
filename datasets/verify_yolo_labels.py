@@ -23,7 +23,7 @@ from utils.common import (
 
 def decode_yolo_lines(path) -> list[tuple[int, float, float, float, float]]:
     out = []
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         parts = line.split()

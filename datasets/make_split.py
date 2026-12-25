@@ -62,7 +62,7 @@ def stratify_sample(records: list[dict], n: int, keys: list[str], rng: random.Ra
 
 
 def main() -> None:
-    cfg = yaml.safe_load((CONFIGS_DIR / "split.yaml").read_text())
+    cfg = yaml.safe_load((CONFIGS_DIR / "split.yaml").read_text(encoding="utf-8"))
     seed = cfg["seed"]
     keys = cfg["stratify_by"]
     rng = random.Random(seed)
@@ -114,7 +114,7 @@ def main() -> None:
             for split, lst in assigned.items()
         },
     }
-    (REPORTS_DIR / "stage1_split_manifest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
+    (REPORTS_DIR / "stage1_split_manifest.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("manifest:", manifest, "sha256:", meta["manifest_sha256"])
     print("sizes:", meta["sizes"], "total:", sum(meta["sizes"].values()))

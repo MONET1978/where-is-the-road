@@ -195,7 +195,7 @@ def cmd_index() -> None:
 def load_index() -> Dict[str, Entry]:
     if not INDEX_PATH.exists():
         raise FileNotFoundError(f"缺少索引 {INDEX_PATH}，请先运行 --index")
-    return json.loads(INDEX_PATH.read_text())["entries"]
+    return json.loads(INDEX_PATH.read_text(encoding="utf-8"))["entries"]
 
 
 def cmd_extract_labels() -> None:
@@ -215,7 +215,7 @@ def cmd_extract_labels() -> None:
 
 def cmd_fetch_images(names_file: str, split: str, workers: int, index: Dict[str, Entry] | None = None) -> None:
     entries = index if index is not None else load_index()
-    names = [l.strip() for l in Path(names_file).read_text().splitlines() if l.strip()]
+    names = [l.strip() for l in Path(names_file).read_text(encoding="utf-8").splitlines() if l.strip()]
     out_dir = IMAGE_DIR / split
     out_dir.mkdir(parents=True, exist_ok=True)
 

@@ -120,7 +120,7 @@ def main() -> None:
             },
             "cells_timeofday_weather": dict(st["cells"]),
         }
-    (REPORTS_DIR / "stage1_stats.json").write_text(json.dumps(out, ensure_ascii=False, indent=2))
+    (REPORTS_DIR / "stage1_stats.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ---------- 图表 ----------
     train = stats["train"]
@@ -193,7 +193,7 @@ def main() -> None:
             lines.append(f"| {k} | {v} |")
         lines.append("")
 
-    (REPORTS_DIR / "stage1_dataset_stats.md").write_text("\n".join(lines))
+    (REPORTS_DIR / "stage1_dataset_stats.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"统计完成：{REPORTS_DIR / 'stage1_dataset_stats.md'}")
     print(f"图表：{FIGURES_DIR}")
     for s in SPLITS:

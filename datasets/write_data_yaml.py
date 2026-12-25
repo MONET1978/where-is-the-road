@@ -18,7 +18,7 @@ def write_data_yaml() -> None:
         "test: images/test",
         "names:",
     ] + [f"  {i}: {c}" for i, c in enumerate(CLASSES)]
-    (YOLO_DIR / "data.yaml").write_text("\n".join(lines) + "\n")
+    (YOLO_DIR / "data.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

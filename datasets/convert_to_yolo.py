@@ -89,7 +89,7 @@ def main() -> None:
         lines, dropped = boxes_to_yolo_lines(records[name]["boxes"])
         total_dropped.update(dropped)
         n_boxes_written += len(lines)
-        (YOLO_DIR / "labels" / split / f"{src.stem}.txt").write_text("\n".join(lines))
+        (YOLO_DIR / "labels" / split / f"{src.stem}.txt").write_text("\n".join(lines), encoding="utf-8")
 
     # Ultralytics 数据集描述文件
     write_data_yaml()

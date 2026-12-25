@@ -42,7 +42,7 @@ TRAIN_KEYS = [
 
 
 def load_config(path: Path, overrides: list[str]) -> dict:
-    cfg = yaml.safe_load(path.read_text())
+    cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
     for item in overrides:
         if "=" not in item:
             raise ValueError(f"--set 需要 key=value 形式: {item!r}")
@@ -68,7 +68,7 @@ def read_last_metrics(save_dir: Path) -> dict:
     f = save_dir / "results.csv"
     if not f.exists():
         return {}
-    with open(f, newline="") as fp:
+    with open(f, newline="", encoding="utf-8") as fp:
         rows = list(csv.DictReader(fp))
     if not rows:
         return {}
@@ -105,8 +105,8 @@ def main() -> None:
 
     save_dir.mkdir(parents=True, exist_ok=False)
     cfg_snapshot = save_dir / "config_used.yaml"
-    cfg_snapshot.write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=True))
-    manifest_meta = json.loads((REPORTS_DIR / "stage1_split_manifest.json").read_text())
+    cfg_snapshot.write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=True), encoding="utf-8")
+    manifest_meta = json.loads((REPORTS_DIR / "stage1_split_manifest.json").read_text(encoding="utf-8"))
     env = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "platform": platform.platform(),
