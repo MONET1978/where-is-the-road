@@ -1,0 +1,13 @@
+# Stage 1 数据划分配置：按 timeofday × weather 分层抽样
+# train 取自官方 train；val / test 从官方 val 中不重叠切出；test 全程冻结，只在最终报告使用。
+seed: 42
+train:
+  n: 8000
+  source_split: train
+val:
+  n: 2000
+  source_split: val
+test:
+  n: 2000
+  source_split: val
+stratify_by: [timeofday, weather]

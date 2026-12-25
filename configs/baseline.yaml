@@ -1,0 +1,44 @@
+# Stage 2 Baseline 配置（全项目所有实验的公共基线，只改一个因素派生实验组）
+# 依据：3070 Ti 实测 YOLO26n 640/batch16 前向+反向 172 img/s、峰值 4.21 GB；
+#       8000 张 train 单 epoch 纯计算约 46 s，加增强与验证后约 1-1.5 min。
+name: baseline
+model: models/yolo26n.pt          # COCO 预训练权重（本地不存在时 Ultralytics 会尝试下载）
+data: data/processed/yolo/data.yaml
+
+# 训练规模
+epochs: 40
+imgsz: 640
+batch: 16
+workers: 8
+device: "0"
+
+# 复现性
+seed: 0
+deterministic: true
+amp: true
+cache: false
+
+# 优化器（全部取 Ultralytics 默认值）
+optimizer: auto
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+cos_lr: false
+close_mosaic: 10                   # 最后 10 个 epoch 关闭 mosaic（对 mosaic=0 的实验组无影响）
+patience: 100
+
+# 数据增强（Ultralytics 默认值，同时作为实验二的 aug_combo 组）
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+translate: 0.1
+scale: 0.5
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.0
+degrees: 0.0
+shear: 0.0
+flipud: 0.0

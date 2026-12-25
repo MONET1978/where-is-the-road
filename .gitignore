@@ -1,0 +1,20 @@
+# 数据与权重（体积大，不入库）
+data/
+wheels/
+models/*.pt
+*.part
+*.parts/
+
+# 运行产物（本地保留，不入库）
+experiments/
+reports/stage0_env_report.json
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# macOS
+.DS_Store

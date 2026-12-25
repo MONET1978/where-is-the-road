@@ -1,0 +1,217 @@
+{
+  "train": {
+    "frames": 69863,
+    "boxes": 1286871,
+    "class_instances": {
+      "person": 91349,
+      "rider": 4517,
+      "car": 713211,
+      "truck": 29971,
+      "bus": 11672,
+      "train": 136,
+      "bike": 7210,
+      "motor": 3002,
+      "traffic light": 186117,
+      "traffic sign": 239686
+    },
+    "class_images": {
+      "person": 22076,
+      "rider": 3586,
+      "car": 69072,
+      "truck": 18890,
+      "bus": 8993,
+      "train": 105,
+      "bike": 4343,
+      "motor": 2284,
+      "traffic light": 39237,
+      "traffic sign": 57154
+    },
+    "boxes_per_image": {
+      "mean": 18.4199218470435,
+      "median": 17.0,
+      "p90": 31.0,
+      "max": 91,
+      "empty_images": 0
+    },
+    "area_px2": {
+      "p10": 159.43500000000003,
+      "median": 817.2014000000007,
+      "p90": 13080.683199999998,
+      "small_ratio": 0.5517064258966128,
+      "medium_ratio": 0.3216880324445885,
+      "large_ratio": 0.12660554165879875
+    },
+    "weather": {
+      "clear": 37344,
+      "rainy": 5070,
+      "undefined": 8119,
+      "snowy": 5549,
+      "overcast": 8770,
+      "partly cloudy": 4881,
+      "foggy": 130
+    },
+    "timeofday": {
+      "daytime": 36728,
+      "dawn/dusk": 5027,
+      "night": 27971,
+      "undefined": 137
+    },
+    "scene": {
+      "city street": 43516,
+      "highway": 17379,
+      "residential": 8074,
+      "parking lot": 377,
+      "undefined": 361,
+      "tunnel": 129,
+      "gas stations": 27
+    },
+    "occluded_ratio": 0.4730303192783115,
+    "truncated_ratio": 0.06930609206361787,
+    "occluded_ratio_by_class": {
+      "person": 0.5801486606312056,
+      "rider": 0.8917423068408236,
+      "car": 0.6773885988858837,
+      "truck": 0.6550999299322678,
+      "bus": 0.6549862919808088,
+      "train": 0.5882352941176471,
+      "bike": 0.8381414701803052,
+      "motor": 0.7651565622918055,
+      "traffic light": 0.03175959208454897,
+      "traffic sign": 0.11253890506746327
+    },
+    "cells_timeofday_weather": {
+      "daytime|clear": 12454,
+      "dawn/dusk|clear": 2004,
+      "night|clear": 22884,
+      "night|rainy": 2208,
+      "dawn/dusk|undefined": 527,
+      "daytime|undefined": 7029,
+      "daytime|snowy": 2862,
+      "dawn/dusk|snowy": 436,
+      "daytime|rainy": 2522,
+      "daytime|overcast": 7551,
+      "daytime|partly cloudy": 4262,
+      "night|snowy": 2249,
+      "dawn/dusk|overcast": 1147,
+      "dawn/dusk|partly cloudy": 570,
+      "night|undefined": 442,
+      "dawn/dusk|rainy": 328,
+      "night|partly cloudy": 49,
+      "undefined|undefined": 121,
+      "daytime|foggy": 48,
+      "night|overcast": 72,
+      "night|foggy": 67,
+      "undefined|rainy": 12,
+      "dawn/dusk|foggy": 15,
+      "undefined|clear": 2,
+      "undefined|snowy": 2
+    }
+  },
+  "val": {
+    "frames": 10000,
+    "boxes": 185526,
+    "class_instances": {
+      "person": 13262,
+      "rider": 649,
+      "car": 102506,
+      "truck": 4245,
+      "bus": 1597,
+      "train": 15,
+      "bike": 1007,
+      "motor": 452,
+      "traffic light": 26885,
+      "traffic sign": 34908
+    },
+    "class_images": {
+      "person": 3220,
+      "rider": 515,
+      "car": 9879,
+      "truck": 2689,
+      "bus": 1242,
+      "train": 14,
+      "bike": 578,
+      "motor": 334,
+      "traffic light": 5653,
+      "traffic sign": 8221
+    },
+    "boxes_per_image": {
+      "mean": 18.5526,
+      "median": 17.0,
+      "p90": 31.0,
+      "max": 66,
+      "empty_images": 0
+    },
+    "area_px2": {
+      "p10": 160.21569999999917,
+      "median": 809.3779999999988,
+      "p90": 12652.449199999995,
+      "small_ratio": 0.5537067580824251,
+      "medium_ratio": 0.3216368595237325,
+      "large_ratio": 0.12465638239384237
+    },
+    "weather": {
+      "overcast": 1239,
+      "clear": 5346,
+      "undefined": 1157,
+      "rainy": 738,
+      "snowy": 769,
+      "partly cloudy": 738,
+      "foggy": 13
+    },
+    "timeofday": {
+      "daytime": 5258,
+      "night": 3929,
+      "dawn/dusk": 778,
+      "undefined": 35
+    },
+    "scene": {
+      "city street": 6112,
+      "highway": 2499,
+      "tunnel": 27,
+      "residential": 1253,
+      "parking lot": 49,
+      "gas stations": 7,
+      "undefined": 53
+    },
+    "occluded_ratio": 0.4724836411069068,
+    "truncated_ratio": 0.0683408255446676,
+    "occluded_ratio_by_class": {
+      "person": 0.5801538229527975,
+      "rider": 0.8828967642526965,
+      "car": 0.676857940023023,
+      "truck": 0.6522968197879858,
+      "bus": 0.6693800876643707,
+      "train": 0.8666666666666667,
+      "bike": 0.8808341608738828,
+      "motor": 0.745575221238938,
+      "traffic light": 0.03399665240840617,
+      "traffic sign": 0.1151598487452733
+    },
+    "cells_timeofday_weather": {
+      "daytime|overcast": 1039,
+      "night|clear": 3274,
+      "daytime|undefined": 994,
+      "daytime|rainy": 396,
+      "dawn/dusk|clear": 307,
+      "night|undefined": 66,
+      "daytime|clear": 1764,
+      "daytime|snowy": 422,
+      "dawn/dusk|overcast": 182,
+      "dawn/dusk|partly cloudy": 95,
+      "dawn/dusk|rainy": 55,
+      "daytime|partly cloudy": 638,
+      "dawn/dusk|undefined": 64,
+      "undefined|undefined": 33,
+      "night|rainy": 286,
+      "night|snowy": 273,
+      "dawn/dusk|snowy": 74,
+      "dawn/dusk|foggy": 1,
+      "undefined|rainy": 1,
+      "night|overcast": 18,
+      "daytime|foggy": 5,
+      "night|foggy": 7,
+      "undefined|clear": 1,
+      "night|partly cloudy": 5
+    }
+  }
+}
