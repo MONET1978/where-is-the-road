@@ -10,8 +10,8 @@ Deep Learning-Based Object Detection and Visual Perception in Complex Driving Sc
 
 - [x] Stage 0：环境检查、目录骨架、数据源确认（见 `reports/stage0_report.md`）
 - [x] Stage 1：计算机视觉基础与数据集构建（见 `reports/stage1_report.md`）
-- [ ] Stage 2：YOLO Baseline
-- [ ] Stage 3：复杂环境对比实验
+- [x] Stage 2：YOLO Baseline
+- [x] Stage 3：复杂环境对比实验（见 `reports/stage3_report.md`）
 - [ ] Stage 4：数据增强实验
 - [ ] Stage 5：误差分析与改进
 - [ ] Stage 6：总结与交付
@@ -63,9 +63,13 @@ python scripts/predict.py --weights experiments/baseline/weights/best.pt --split
 
 # 分组评测：整体 + timeofday/weather/scene 分组 mAP 与图像级 bootstrap 95% 置信区间
 python scripts/evaluate.py --run baseline --split val --boot 200 --workers 12
+
+# 报告用图：训练曲线 + 每类 AP + 分组 CI 图 + 分组×类别热图，输出到 outputs/figures/
+python scripts/plot_results.py --run baseline --split val --results experiments/baseline/results.csv
 ```
 
-输出：`reports/<run>_<split>_eval.json`（全部指标）与 `.md`（可读表格）。
+输出：`reports/<run>_<split>_eval.json`（全部指标）与 `.md`（可读表格）；图在 `outputs/figures/<run>_*.png`。
+`plot_results.py` 不传 `--results` 时如果找不到 `experiments/<run>/results.csv` 会跳过训练曲线（其余图只依赖 eval json，可在 Mac 上生成）。
 指标口径：COCO（IoU 0.5:0.95、101 点插值、maxDets=300），与 Ultralytics val 同源标注、同一预测参数
 （conf 0.001 / NMS IoU 0.7 / max_det 300）；`evaluate.py` 依赖 `pycocotools`。
 
