@@ -5,6 +5,7 @@
 
 用法:
   python scripts/train.py --config configs/baseline.yaml
+  python scripts/train.py --config configs/experiments.yaml --experiment aug_none
   python scripts/train.py --config configs/baseline.yaml --set epochs=2 --set fraction=0.03 --set name=smoke --set device=mps
 """
 
@@ -41,8 +42,24 @@ TRAIN_KEYS = [
 ]
 
 
-def load_config(path: Path, overrides: list[str]) -> dict:
-    cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
+def load_config(path: Path, overrides: list[str], experiment: str | None = None) -> dict:
+    """读配置；若 path 是实验清单（含 experiments 键），用 base 配置叠加所选实验的覆盖项。"""
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if "experiments" in raw:
+        if not experiment:
+            raise ValueError(f"{path.name} 是实验清单，请用 --experiment 指定其一: {sorted(raw['experiments'])}")
+        if experiment not in raw["experiments"]:
+            raise KeyError(f"实验清单中没有 {experiment!r}，可选: {sorted(raw['experiments'])}")
+        base = Path(raw.get("base", "configs/baseline.yaml"))
+        if not base.is_absolute():
+            base = PROJECT_ROOT / base
+        cfg = yaml.safe_load(base.read_text(encoding="utf-8"))
+        cfg.update(raw["experiments"][experiment] or {})
+        cfg["name"] = experiment
+    else:
+        if experiment:
+            raise ValueError(f"--experiment 只能用于实验清单（含 experiments 键），{path.name} 是普通配置")
+        cfg = raw
     for item in overrides:
         if "=" not in item:
             raise ValueError(f"--set 需要 key=value 形式: {item!r}")
@@ -78,13 +95,14 @@ def read_last_metrics(save_dir: Path) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
+    ap.add_argument("--experiment", default=None, help="实验清单（如 configs/experiments.yaml）中的实验名")
     ap.add_argument("--set", action="append", default=[], help="覆盖配置项，可多次使用")
     args = ap.parse_args()
 
     cfg_path = Path(args.config)
     if not cfg_path.is_absolute():
         cfg_path = PROJECT_ROOT / cfg_path
-    cfg = resolve_paths(load_config(cfg_path, args.set))
+    cfg = resolve_paths(load_config(cfg_path, args.set, args.experiment))
 
     data_yaml = Path(cfg["data"])
     if not data_yaml.exists():

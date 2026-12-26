@@ -58,6 +58,15 @@ python -m datasets.visualize_labels --split val --n 16 --seed 0
 # 训练（配置见 configs/baseline.yaml；每次运行登记到 experiments/registry.jsonl）
 python scripts/train.py --config configs/baseline.yaml
 
+# Stage 4 增强消融（4 组定义见 configs/experiments.yaml，逐个只差增强这一个因素）
+#   --experiment 取 aug_none / aug_mosaic / aug_hsv / aug_geom；baseline 即 aug_combo 参照组
+python scripts/train.py --config configs/experiments.yaml --experiment aug_none
+# 组内训练完成后与 baseline 同流程评测（--run / --weights 换成对应组名）：
+#   python scripts/predict.py --weights experiments/aug_none/weights/best.pt --split val --run aug_none
+#   python scripts/evaluate.py --run aug_none --split val --boot 200 --workers 12
+#   python scripts/plot_results.py --run aug_none --split val --results experiments/aug_none/results.csv
+# 注意：train.py 会拒绝覆盖已存在的 experiments/<name>，重跑请先归档旧目录或换 name（--set name=...）
+
 # 推理：保存 COCO 格式预测框 outputs/preds/<run>_<split>.json
 python scripts/predict.py --weights experiments/baseline/weights/best.pt --split val --run baseline
 

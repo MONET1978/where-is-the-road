@@ -1,0 +1,47 @@
+# Stage 4 数据增强消融（实验二）实验清单
+#
+# 设计（已确认）：baseline.yaml 的 Ultralytics 默认增强组合本身就是参照组 aug_combo；
+#   下面 4 组以「仅 fliplr 0.5」为共同基准，每组只再开启一个因子。
+#   其余超参（epochs 40 / imgsz 640 / batch 16 / seed 0 / deterministic / amp / close_mosaic 10 /
+#   优化器 / warmup / patience）全部继承 configs/baseline.yaml，保证只变增强这一个因素。
+# 用法：
+#   python scripts/train.py --config configs/experiments.yaml --experiment aug_none
+base: configs/baseline.yaml
+
+experiments:
+  # 仅水平翻转（fliplr 0.5 继承自 base）：无 mosaic / HSV / 几何
+  aug_none:
+    mosaic: 0.0
+    hsv_h: 0.0
+    hsv_s: 0.0
+    hsv_v: 0.0
+    translate: 0.0
+    scale: 0.0
+
+  # 仅 mosaic：mosaic 内部自带 4 图拼接与随机裁切（隐含尺度/位置变化），
+  # 因此 translate/scale 置 0，不再叠加 RandomPerspective 的几何变换
+  aug_mosaic:
+    mosaic: 1.0
+    hsv_h: 0.0
+    hsv_s: 0.0
+    hsv_v: 0.0
+    translate: 0.0
+    scale: 0.0
+
+  # 仅 HSV 颜色抖动
+  aug_hsv:
+    mosaic: 0.0
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    translate: 0.0
+    scale: 0.0
+
+  # 仅几何变换：随机平移 + 随机缩放（degrees/shear 在 base 中为 0）
+  aug_geom:
+    mosaic: 0.0
+    hsv_h: 0.0
+    hsv_s: 0.0
+    hsv_v: 0.0
+    translate: 0.1
+    scale: 0.5
