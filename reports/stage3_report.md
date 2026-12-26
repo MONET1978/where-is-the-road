@@ -17,8 +17,17 @@
 | 复现性 | `seed: 0`、`deterministic: true`、`amp: true`；优化器与增强全部取 Ultralytics 默认值 |
 | 训练数据 | `data/processed/yolo` train 8000 帧，split manifest sha256 `d7e82fb5a5714a79` |
 | 耗时 | 52.0 min（40 epoch 全部跑完，未触发早停） |
+| best epoch（fitness） | 第 30 个 epoch（mAP50 0.385 / mAP50-95 0.206） |
 | 训练末尾 val（Ultralytics 口径） | P 0.6177 / R 0.3643 / mAP50 0.383 / mAP50-95 0.204 |
 | 权重 | `experiments/baseline/weights/best.pt`（按 val fitness 选出，未入库） |
+
+![训练曲线](../outputs/figures/baseline_train_curves.png)
+
+训练过程观察：
+
+- **第 30 epoch 恰是 `close_mosaic` 关闭 mosaic 的第一个 epoch**，best epoch 落在这里：最后 10 个 epoch（31–40）mAP50 在 0.38 上下、mAP50-95 在 0.205 左右横盘，没有继续提升，说明 40 epoch 已收敛；若想靠加 epoch 提升 baseline，收益基本为零。
+- 训练/验证损失同步下降，全程没有 val 回升的过拟合迹象；`close_mosaic` 后 train box_loss 出现台阶式下降（mosaic 关闭、训练样本变“简单”的预期现象）。
+- `train/l1_loss`（量纲 ~0.005）与 box/cls 损失不同量级，未画在同一张图上。
 
 ### 2.2 推理与评测
 
@@ -149,7 +158,7 @@ python scripts/evaluate.py --run baseline --split val --boot 200 --workers 12
 python scripts/plot_results.py --run baseline --split val --results experiments/baseline/results.csv
 ```
 
-图输出到 `outputs/figures/`：`baseline_class_ap.png`、`baseline_group_{timeofday,weather,scene}.png`、`baseline_group_{...}_heatmap.png`、`baseline_train_curves.png`（训练曲线需 Win 端带 `--results` 生成）。
+图输出到 `outputs/figures/`：`baseline_class_ap.png`、`baseline_group_{timeofday,weather,scene}.png`、`baseline_group_{...}_heatmap.png`、`baseline_train_curves.png`（训练曲线需要 `--results`，本图在 Win 端生成）。
 
 ## 8. 下一阶段（Stage 4：数据增强消融）
 
